@@ -1,74 +1,128 @@
-.contact {
-  align-items: center;
-  text-align: center;
-}
-
-.contact__inner {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.contact__heading {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 700;
-}
-
-.contact__body {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  max-width: 480px;
-}
-
-/* CTA Button */
-.contact__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.85rem 2.2rem;
-  border-radius: var(--radius);
-  background: var(--accent-grad);
+.cta {
+  margin-top: 48px;
+  background: var(--ink-900);
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
   color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: box-shadow var(--dur-fast), opacity var(--dur-fast);
 }
 
-.contact__cta:hover {
-  box-shadow: 0 0 30px rgba(124, 92, 255, 0.45);
-  opacity: 0.92;
+.cta__inner {
+  padding-top: 72px;
+  padding-bottom: 32px;
 }
 
-/* Secondary links */
-.contact__links {
-  display: flex;
-  gap: 1.5rem;
+.cta__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
   align-items: center;
 }
 
-.contact__link {
+.cta__eyebrow { color: var(--blue-400); }
+.cta__heading {
+  margin-top: 12px;
+  font: 700 clamp(30px, 4.5vw, 48px)/1.05 var(--font-display);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.cta__body {
+  margin-top: 16px;
+  max-width: 42ch;
+  font: 400 16px/1.65 var(--font-body);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cta__email {
+  display: inline-block;
+  margin-top: 28px;
+  font: 500 clamp(18px, 2.4vw, 24px)/1.2 var(--font-display);
+  color: #fff;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 6px;
+  transition: var(--transition);
+}
+.cta__email:hover {
+  border-color: var(--blue-400);
+  color: var(--blue-400);
+}
+
+.cta__socials {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+}
+.cta__social {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  transition: color var(--dur-fast);
+  justify-content: center;
+  transition: var(--transition);
+}
+.cta__social:hover {
+  transform: translateY(-2px);
+  background: var(--gradient-brand);
+  border-color: transparent;
+  box-shadow: var(--shadow-brand);
 }
 
-.contact__link:hover {
-  color: var(--text-0);
+/* Right gradient panel */
+.cta__panel {
+  background: var(--gradient-blue);
+  border-radius: var(--radius-xl);
+  min-height: 300px;
+  box-shadow: var(--shadow-brand);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cta__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+.cta__tile {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  animation: floatTile 4s var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+@keyframes floatTile {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
-/* Footer */
-.contact__footer {
-  margin-top: 2rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  opacity: 0.6;
+.cta__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font: 400 13px/1.5 var(--font-body);
+  color: rgba(255, 255, 255, 0.55);
+  flex-wrap: wrap;
+}
+.cta__foot-tag { color: rgba(255, 255, 255, 0.4); }
+
+@media (max-width: 860px) {
+  .cta__grid { grid-template-columns: 1fr; gap: 36px; }
+  .cta__panel { min-height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta__tile { animation: none; }
 }

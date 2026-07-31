@@ -1,4 +1,3 @@
-import { useState, useEffect, useRef } from 'react';
 import { profile, contact } from '../data/portfolio';
 import './Hero.css';
 
@@ -12,114 +11,50 @@ function isSafeUrl(url) {
   }
 }
 
-const STATS = [
-  { value: '6',      label: 'Agents Shipped' },
-  { value: '3',      label: 'Domains' },
-  { value: 'Claude', label: 'Primary LLM' },
-];
-
 function Hero() {
-  const [typed, setTyped] = useState('');
-  const [typingDone, setTypingDone] = useState(false);
-  const heroRef = useRef(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    let i = 0;
-    let acc = '';
-    const type = () => {
-      if (cancelled) return;
-      if (i >= profile.tagline.length) { setTypingDone(true); return; }
-      acc += profile.tagline.charAt(i);
-      setTyped(acc);
-      i++;
-      setTimeout(type, 80);
-    };
-    type();
-    return () => { cancelled = true; };
-  }, []);
-
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-    const handleMouseMove = (e) => {
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
-      el.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
-    };
-    el.addEventListener('mousemove', handleMouseMove);
-    return () => el.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section id="hero" className="hero" ref={heroRef}>
-      <div className="hero__cursor-glow" aria-hidden="true" />
-
-      <div className="hero__inner">
-
-        {/* Available badge */}
-        <div className="hero__badge">
-          <span className="hero__badge-dot" aria-hidden="true" />
-          Available for opportunities
-        </div>
-
-        {/* Value prop headline — leads with what you GET */}
-        <div className="hero__headline">
-          <h1 className="hero__h1">
-            <span className="hero__h1-line">From Idea</span>
-            <span className="hero__h1-line hero__h1-line--accent">to Deployed Agent.</span>
-          </h1>
-        </div>
-
-        {/* Identity — secondary */}
-        <div className="hero__identity">
+    <section id="hero" className="hero">
+      <div className="hero__card container">
+        <p className="hero__identity">
           <span className="hero__name">{profile.name}</span>
-          <span className="hero__sep" aria-hidden="true">·</span>
-          <div className="hero__chip">
-            <span className="hero__chip-text">{profile.title}</span>
-          </div>
-        </div>
-
-        {/* Bio */}
-        <p className="hero__bio">{profile.bio}</p>
-
-        {/* Typing tagline */}
-        <p className="hero__tagline" aria-live="polite">
-          {typed}
-          {!typingDone && <span className="hero__cursor" aria-hidden="true">|</span>}
+          <span className="hero__dot" aria-hidden="true" />
+          <span className="hero__role">{profile.title}</span>
+          <span className="hero__badge">
+            <span className="hero__badge-dot" aria-hidden="true" />
+            Available
+          </span>
         </p>
 
-        {/* Stats */}
-        <div className="hero__stats" aria-label="Quick stats">
-          {STATS.map(({ value, label }) => (
-            <div key={label} className="hero__stat">
-              <span className="hero__stat-value">{value}</span>
-              <span className="hero__stat-label">{label}</span>
-            </div>
-          ))}
-        </div>
+        <h1 className="hero__h1">
+          모호한 문제를{' '}
+          <span className="hero__mark">
+            AI가 풀 수 있는 문제
+            <span className="hero__mark-swash" aria-hidden="true" />
+          </span>
+          로.
+        </h1>
 
-        {/* CTAs */}
+        <p className="hero__line">{profile.tagline}</p>
+
         <div className="hero__ctas">
-          <button className="hero__cta hero__cta--primary" onClick={scrollToProjects}>
-            View Projects ↓
+          <button className="btn btn--primary" onClick={() => go('projects')}>
+            프로젝트 보기
+            <span aria-hidden="true">↓</span>
           </button>
-          <a href={contact.kakao} className="hero__cta hero__cta--secondary"
+          <a href={contact.kakao} className="btn btn--ghost"
              target="_blank" rel="noopener noreferrer">
-            Let&apos;s Talk →
+            연락하기
+            <span aria-hidden="true">→</span>
           </a>
           {isSafeUrl(contact.github) && (
-            <a href={contact.github} className="hero__link"
+            <a href={contact.github} className="hero__icon-link"
                target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <GitHubIcon />
             </a>
           )}
         </div>
-
       </div>
     </section>
   );
