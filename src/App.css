@@ -1,48 +1,11 @@
-/* =============================================
-   GLOBAL LAYOUT — light page shell
-   ============================================= */
-
-body {
-  min-height: 100vh;
-  background: var(--page);
-  overflow-x: hidden;
-}
-
-#root { width: 100%; }
-
 .app {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  overflow: hidden;
+  /* Clears the fixed nav */
+  padding-top: var(--nav-h);
 }
 
-/* Soft ambient blobs behind the page (very subtle on light bg) */
-.bg-orbs {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
+@media (max-width: 900px) {
+  /* Room for the fixed mobile CTA bar so it never covers the footer */
+  .app + .footer {
+    padding-bottom: calc(var(--sp-6) + 72px);
+  }
 }
-.bg-orbs__orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.14;
-}
-.bg-orbs__orb--1 {
-  width: 620px; height: 620px;
-  background: var(--blue-400);
-  top: -12%; left: -14%;
-}
-.bg-orbs__orb--2 {
-  width: 520px; height: 520px;
-  background: var(--purple-500);
-  bottom: 8%; right: -12%;
-}
-
-/* Page content sits above blobs */
-.app > nav,
-.app > section,
-.app > footer { position: relative; z-index: 1; }
