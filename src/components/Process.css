@@ -1,0 +1,126 @@
+.process__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.process__intro {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--sp-6));
+}
+
+.process__headline {
+  margin-top: var(--sp-2);
+}
+
+.process__sub {
+  margin-top: var(--sp-2);
+  max-width: 34ch;
+}
+
+.process__cta {
+  margin-top: var(--sp-4);
+}
+
+/* --- Steps --- */
+.process__steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.process__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-6);
+}
+
+/* Timeline spine */
+.process__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.process__no {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-700);
+  z-index: 1;
+}
+
+.process__step:last-child .process__no {
+  background: var(--ink-950);
+  border-color: var(--ink-950);
+  color: var(--surface);
+}
+
+.process__content {
+  padding-top: 6px;
+}
+
+.process__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1);
+}
+
+.process__lead {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-500);
+}
+
+.process__detail {
+  margin-top: var(--sp-1);
+  font-size: 15px;
+  max-width: 52ch;
+}
+
+@media (max-width: 900px) {
+  .process__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .process__intro {
+    position: static;
+  }
+
+  .process__sub {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .process__step {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--sp-2);
+    padding-bottom: var(--sp-5);
+  }
+
+  .process__no {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .process__step:not(:last-child)::before {
+    left: 17px;
+    top: 38px;
+  }
+}

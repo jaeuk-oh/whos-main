@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1780278487027,
+  "lastScanned": 1785518250569,
   "projectRoot": "/Users/jae6/AI-AGENT/whos-main",
   "techStack": {
     "languages": [
@@ -70,7 +70,7 @@
       "path": "docs",
       "purpose": "Documentation",
       "fileCount": 3,
-      "lastAccessed": 1780278486992,
+      "lastAccessed": 1785518250552,
       "keyFiles": [
         "CNAME",
         "favicon.svg",
@@ -81,7 +81,7 @@
       "path": "public",
       "purpose": "Public files",
       "fileCount": 2,
-      "lastAccessed": 1780278486994,
+      "lastAccessed": 1785518250552,
       "keyFiles": [
         "CNAME",
         "favicon.svg"
@@ -91,7 +91,7 @@
       "path": "src",
       "purpose": "Source code",
       "fileCount": 4,
-      "lastAccessed": 1780278486997,
+      "lastAccessed": 1785518250557,
       "keyFiles": [
         "App.css",
         "App.jsx",
@@ -103,17 +103,17 @@
       "path": "docs/assets",
       "purpose": "Static assets",
       "fileCount": 2,
-      "lastAccessed": 1780278486999,
+      "lastAccessed": 1785518250558,
       "keyFiles": [
-        "index-CdqmuUyM.js",
-        "index-aYx2MJb-.css"
+        "index-B3mAjaGB.js",
+        "index-MZ-zLe6s.css"
       ]
     },
     "src/assets": {
       "path": "src/assets",
       "purpose": "Static assets",
       "fileCount": 1,
-      "lastAccessed": 1780278487000,
+      "lastAccessed": 1785518250558,
       "keyFiles": [
         "react.svg"
       ]
@@ -122,18 +122,18 @@
       "path": "src/components",
       "purpose": "UI components",
       "fileCount": 10,
-      "lastAccessed": 1780278487001,
+      "lastAccessed": 1785518250559,
       "keyFiles": [
-        "Contact.css",
-        "Contact.jsx",
-        "Hero.css"
+        "About.css",
+        "About.jsx",
+        "Contact.css"
       ]
     },
     "src/data": {
       "path": "src/data",
       "purpose": "Data files",
       "fileCount": 1,
-      "lastAccessed": 1780278487001,
+      "lastAccessed": 1785518250559,
       "keyFiles": [
         "portfolio.js"
       ]
@@ -141,99 +141,57 @@
   },
   "hotPaths": [
     {
-      "path": "src/components/Hero.jsx",
-      "accessCount": 13,
-      "lastAccessed": 1780311421191,
-      "type": "file"
-    },
-    {
-      "path": "src/data/portfolio.js",
-      "accessCount": 11,
-      "lastAccessed": 1780311549765,
-      "type": "file"
-    },
-    {
-      "path": "src/components/Hero.css",
-      "accessCount": 6,
-      "lastAccessed": 1780310274981,
-      "type": "file"
-    },
-    {
       "path": "src/App.jsx",
-      "accessCount": 5,
-      "lastAccessed": 1780308528199,
-      "type": "file"
-    },
-    {
-      "path": "src/components/ProjectCard.jsx",
-      "accessCount": 4,
-      "lastAccessed": 1780278798513,
-      "type": "file"
-    },
-    {
-      "path": "src/components/Projects.jsx",
-      "accessCount": 4,
-      "lastAccessed": 1780311721833,
-      "type": "file"
-    },
-    {
-      "path": "src/App.css",
-      "accessCount": 3,
-      "lastAccessed": 1780307285154,
-      "type": "file"
-    },
-    {
-      "path": "src/components/NavDots.jsx",
-      "accessCount": 3,
-      "lastAccessed": 1780308530211,
-      "type": "file"
-    },
-    {
-      "path": "src/components/NavDots.css",
-      "accessCount": 2,
-      "lastAccessed": 1780278738758,
+      "accessCount": 1,
+      "lastAccessed": 1785518412782,
       "type": "file"
     },
     {
       "path": "index.html",
-      "accessCount": 2,
-      "lastAccessed": 1780278801246,
-      "type": "file"
-    },
-    {
-      "path": "src/components/Projects.css",
-      "accessCount": 2,
-      "lastAccessed": 1780309528263,
-      "type": "file"
-    },
-    {
-      "path": "src/components/Contact.jsx",
-      "accessCount": 2,
-      "lastAccessed": 1780311422997,
-      "type": "file"
-    },
-    {
-      "path": "src/hooks/useInView.js",
       "accessCount": 1,
-      "lastAccessed": 1780278608495,
+      "lastAccessed": 1785518413006,
       "type": "file"
     },
     {
       "path": "src/index.css",
       "accessCount": 1,
-      "lastAccessed": 1780278641881,
+      "lastAccessed": 1785518416898,
       "type": "file"
     },
     {
-      "path": "src/components/Skills.jsx",
+      "path": "src/data/portfolio.js",
       "accessCount": 1,
-      "lastAccessed": 1780310957296,
+      "lastAccessed": 1785518417433,
       "type": "file"
     },
     {
-      "path": "src/components/Skills.css",
+      "path": "src/components/Contact.jsx",
       "accessCount": 1,
-      "lastAccessed": 1780310968810,
+      "lastAccessed": 1785518417948,
+      "type": "file"
+    },
+    {
+      "path": "vite.config.js",
+      "accessCount": 1,
+      "lastAccessed": 1785518418185,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Nav.jsx",
+      "accessCount": 1,
+      "lastAccessed": 1785518452187,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Hero.jsx",
+      "accessCount": 1,
+      "lastAccessed": 1785518452492,
+      "type": "file"
+    },
+    {
+      "path": "landing-plan.md",
+      "accessCount": 1,
+      "lastAccessed": 1785518786509,
       "type": "file"
     }
   ],

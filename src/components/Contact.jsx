@@ -1,69 +1,86 @@
-import { contact } from '../data/portfolio';
+import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
+import { contact } from '../data/company';
+import Reveal from './Reveal';
 import './Contact.css';
+
+/**
+ * The consultation form is optional infrastructure: set
+ * `contact.tallyFormId` in company.js and the embed appears.
+ * Until then this falls back to KakaoTalk + email, so the
+ * section is never broken or empty.
+ *
+ * Note: Tally's auto-resize script cannot run under our CSP
+ * (script-src 'self'), so the iframe uses a fixed height.
+ */
+function ConsultForm() {
+  if (!contact.tallyFormId) {
+    return (
+      <div className="contact__fallback">
+        <a
+          className="btn btn--on-dark btn--lg contact__fallback-btn"
+          href={contact.kakao}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MessageCircle size={18} strokeWidth={2} />
+          카카오톡으로 상담하기
+        </a>
+        <a
+          className="btn btn--lg contact__fallback-btn contact__fallback-btn--outline"
+          href={`mailto:${contact.email}`}
+        >
+          <Mail size={18} strokeWidth={2} />
+          메일로 문의하기
+        </a>
+        <p className="contact__fallback-note">
+          어떤 업무가 반복되는지 한 줄만 적어 보내주셔도 됩니다.
+        </p>
+      </div>
+    );
+  }
+
+  const src = `https://tally.so/embed/${contact.tallyFormId}?alignLeft=1&hideTitle=1&transparentBackground=1`;
+
+  return (
+    <iframe
+      className="contact__form"
+      src={src}
+      title="무료 상담 신청"
+      loading="lazy"
+      width="100%"
+      height="560"
+    />
+  );
+}
 
 function Contact() {
   return (
-    <section id="contact" className="contact">
-      <div className="contact__inner">
-        <h2 className="contact__heading gradient-text">{contact.ctaHeadline}</h2>
-        <p className="contact__body">{contact.ctaBody}</p>
+    <section id="contact" className="section section--dark contact">
+      <div className="container">
+        <div className="contact__grid">
+          <Reveal className="contact__copy">
+            <span className="contact__eyebrow">{contact.eyebrow}</span>
+            <h2 className="t-h1 contact__headline">{contact.headline}</h2>
+            <p className="t-lead contact__body">{contact.body}</p>
 
-        <div className="contact__actions">
-          <a
-            href={contact.kakao}
-            className="contact__cta"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat with Jaeuk Oh on KakaoTalk"
-          >
-            Say Hello →
-          </a>
-        </div>
+            <ul className="contact__points">
+              <li>진단까지는 비용이 들지 않습니다.</li>
+              <li>AI가 필요 없다고 판단되면 그렇게 말씀드립니다.</li>
+              <li>쓰시던 도구를 바꾸지 않는 방향을 먼저 찾습니다.</li>
+            </ul>
 
-        <div className="contact__links">
-          <a
-            href={contact.github}
-            className="contact__link"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Jaeuk Oh on GitHub"
-          >
-            <GitHubIcon />
-            GitHub
-          </a>
-          {contact.linkedin && (
-            <a
-              href={contact.linkedin}
-              className="contact__link"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Jaeuk Oh on LinkedIn"
-            >
-              <LinkedInIcon />
-              LinkedIn
+            <a className="contact__email" href={`mailto:${contact.email}`}>
+              {contact.email}
+              <ArrowRight size={16} strokeWidth={2} />
             </a>
-          )}
-        </div>
+          </Reveal>
 
-        <p className="contact__footer">© 2026 Jaeuk Oh</p>
+          <Reveal className="contact__action" delay={100}>
+            <ConsultForm />
+          </Reveal>
+        </div>
       </div>
     </section>
-  );
-}
-
-function GitHubIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-    </svg>
   );
 }
 

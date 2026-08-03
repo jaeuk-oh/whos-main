@@ -1,0 +1,136 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+
+.nav--scrolled {
+  border-bottom-color: var(--line);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.nav__inner {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.nav__logo {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-950);
+  flex-shrink: 0;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.nav__link {
+  position: relative;
+  padding-block: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-500);
+  transition: color var(--dur) var(--ease);
+}
+
+.nav__link:hover {
+  color: var(--ink-950);
+}
+
+.nav__link--active {
+  color: var(--ink-950);
+  font-weight: 600;
+}
+
+.nav__link--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink-950);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex-shrink: 0;
+}
+
+.nav__cta {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+.nav__burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-950);
+}
+
+.nav__burger:hover {
+  background: var(--surface-alt);
+}
+
+/* --- Mobile panel --- */
+.nav__panel {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--sp-2) var(--gutter) var(--sp-4);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.nav__panel-link {
+  text-align: left;
+  padding: 14px 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-900);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav__panel-cta {
+  margin-top: var(--sp-2);
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__burger {
+    display: inline-flex;
+  }
+
+  .nav__panel {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav__cta {
+    display: none;
+  }
+}
