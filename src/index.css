@@ -21,12 +21,16 @@
   --font-sans: 'Inter Variable', 'Pretendard Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, monospace;
 
-  /* --- Ink scale (primary) --- */
+  /*
+   * Ink scale. Every value used for text clears WCAG AA (4.5:1) on
+   * --surface; --ink-300 is decoration only (borders, dividers, icons).
+   *   ink-500 6.3:1   ink-400 5.1:1
+   */
   --ink-950: #0a0a0a;
   --ink-900: #18181b;
   --ink-700: #3f3f46;
-  --ink-500: #71717a;
-  --ink-400: #a1a1aa;
+  --ink-500: #5f5f68;
+  --ink-400: #6e6e78;
   --ink-300: #d4d4d8;
 
   /* --- Surfaces --- */
@@ -43,7 +47,8 @@
 
   /* --- On-dark (inverted sections) --- */
   --on-dark: #fafafa;
-  --on-dark-muted: #a1a1aa;
+  --on-dark-muted: #a1a1aa; /* 7.7:1 on --ink-950 */
+  --on-dark-subtle: #8a8a93; /* 5.8:1 — the lightest text allowed on dark */
   --on-dark-line: #27272a;
 
   /* --- Spacing: 8pt system --- */
