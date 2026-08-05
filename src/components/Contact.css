@@ -70,7 +70,7 @@
   min-width: 0;
 }
 
-.contact__fallback {
+.contact__panel {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
@@ -80,35 +80,27 @@
   background: #101012;
 }
 
-.contact__fallback-btn {
+.contact__panel-btn {
   width: 100%;
 }
 
-.contact__fallback-btn--outline {
+.contact__panel-btn--outline {
   background: transparent;
   color: var(--on-dark);
   border-color: var(--on-dark-line);
 }
 
-.contact__fallback-btn--outline:hover {
+.contact__panel-btn--outline:hover {
   border-color: var(--on-dark-muted);
   transform: translateY(-2px);
 }
 
-.contact__fallback-note {
+.contact__panel-note {
   margin-top: var(--sp-1);
   font-size: 13px;
   line-height: 1.6;
   color: var(--on-dark-subtle);
   text-align: center;
-}
-
-.contact__form {
-  display: block;
-  width: 100%;
-  border: 1px solid var(--on-dark-line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
 }
 
 @media (max-width: 900px) {

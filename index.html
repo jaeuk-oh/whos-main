@@ -37,12 +37,14 @@
 
     <!--
       CSP — fonts are self-hosted, so font-src 'self' is sufficient.
-      frame-src allows the Tally consultation form when a form id is configured.
+      tally.so is allowed in script-src (their popup widget, loaded below)
+      and frame-src (the popup itself renders as an iframe).
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src https://tally.so; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://tally.so;"
+      content="default-src 'self'; script-src 'self' https://tally.so; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src https://tally.so; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://tally.so;"
     />
+    <script async src="https://tally.so/widgets/embed.js"></script>
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
 
