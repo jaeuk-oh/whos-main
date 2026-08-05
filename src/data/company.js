@@ -207,5 +207,5 @@ export const contact = {
    * 비어 있으면 카카오톡·메일 버튼으로 자동 폴백한다.
    * 예: 'wAbCdE'  ->  https://tally.so/embed/wAbCdE
    */
-  tallyFormId: '',
+  tallyFormId: 'BzYKk4',
 };
