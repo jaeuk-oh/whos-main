@@ -39,11 +39,6 @@ function CaseStudies() {
                 <h3 className="t-h3 cases__title">{item.title}</h3>
                 <p className="cases__summary">{item.summary}</p>
 
-                <span className="cases__problem">
-                  <span className="cases__problem-label">문제</span>
-                  {item.problem}
-                </span>
-
                 <span className="cases__more">
                   전 과정 보기
                   <ArrowRight size={16} strokeWidth={2} />

@@ -64,32 +64,6 @@
   color: var(--ink-500);
 }
 
-.cases__problem {
-  margin-top: var(--sp-3);
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--ink-500);
-
-  /* Keep card heights even — full text lives in the modal */
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.cases__problem-label {
-  display: inline-block;
-  margin-right: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--ink-400);
-  vertical-align: 1px;
-}
-
 .cases__more {
   display: inline-flex;
   align-items: center;
@@ -179,11 +153,6 @@
 @media (max-width: 1024px) {
   .cases__featured {
     grid-template-columns: 1fr;
-  }
-
-  .cases__problem {
-    -webkit-line-clamp: unset;
-    line-clamp: unset;
   }
 }
 

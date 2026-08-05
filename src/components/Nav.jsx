@@ -1,12 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { brand, nav } from '../data/company';
 import { scrollToSection } from '../lib/scroll';
 import './Nav.css';
 
-const SECTION_IDS = nav.links.map((l) => l.id);
+// Every section on the page, in document order — not just the ones with
+// their own nav link. Sections without a link (Hero, Why Us, Founder,
+// Contact) inherit the nearest preceding linked section, so the nav
+// always reflects "the last checkpoint you scrolled past" instead of
+// going blank or stale between stops.
+const ALL_SECTION_IDS = [
+  'hero', 'problem', 'why', 'process', 'services', 'cases', 'founder', 'faq', 'contact',
+];
+const NAV_LINK_IDS = new Set(nav.links.map((l) => l.id));
+const SECTION_TO_NAV_LINK = (() => {
+  const map = {};
+  let current = null;
+  for (const id of ALL_SECTION_IDS) {
+    if (NAV_LINK_IDS.has(id)) current = id;
+    map[id] = current;
+  }
+  return map;
+})();
 
 function Nav() {
+  const headerRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -19,24 +37,39 @@ function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Scroll spy — highlights the section currently under the nav.
+  // Scroll spy — highlights the last section the viewport has scrolled
+  // past, rather than watching intersection bands. A thin-band IO
+  // approach breaks down here: half the sections have no nav link, so
+  // the observer only fires on the linked ones, leaving the highlight
+  // stuck on a stale link (or jumping early to a short section nearby).
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
-    );
+    const sections = ALL_SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
 
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = (headerRef.current?.offsetHeight ?? 68) + 24;
+      let current = sections[0];
+      for (const el of sections) {
+        if (el.getBoundingClientRect().top <= line) current = el;
+        else break;
+      }
+      setActive(SECTION_TO_NAV_LINK[current.id] ?? '');
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
 
-    return () => observer.disconnect();
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   // Lock body scroll while the mobile panel is open.
@@ -62,7 +95,7 @@ function Nav() {
   };
 
   return (
-    <header className={`nav${scrolled ? ' nav--scrolled' : ''}`}>
+    <header ref={headerRef} className={`nav${scrolled ? ' nav--scrolled' : ''}`}>
       <div className="nav__inner container">
         <button className="nav__logo" onClick={() => go('hero')}>
           {brand.name}
