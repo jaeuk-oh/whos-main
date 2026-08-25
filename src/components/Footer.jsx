@@ -1,6 +1,6 @@
 import { Mail, MessageCircle } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
-import { brand, contact, founder, nav } from '../data/company';
+import { brand, contact, nav } from '../data/site';
 import { scrollToSection } from '../lib/scroll';
 import './Footer.css';
 
@@ -12,9 +12,9 @@ function Footer() {
       <div className="footer__inner container">
         <div className="footer__brand">
           <p className="footer__logo">{brand.name}</p>
-          <p className="footer__positioning">{brand.positioning}</p>
+          <p className="footer__positioning">{brand.tagline}</p>
           <p className="footer__biz">
-            대표 {founder.name} · <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </p>
         </div>
 
@@ -51,7 +51,7 @@ function Footer() {
         </div>
 
         <p className="footer__copy">
-          © {year} {brand.name} · <a href="/privacy.html">개인정보 처리방침</a>
+          © {year} {brand.name}
         </p>
       </div>
     </footer>

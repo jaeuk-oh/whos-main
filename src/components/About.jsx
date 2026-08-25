@@ -1,13 +1,13 @@
 import { GithubIcon } from './BrandIcons';
-import { founder } from '../data/company';
+import { about } from '../data/site';
 import Reveal from './Reveal';
-import './Founder.css';
+import './About.css';
 
-function Founder() {
-  const initials = founder.name.slice(0, 1);
+function About() {
+  const initials = about.name.slice(0, 1);
 
   return (
-    <section id="founder" className="section section--tight founder">
+    <section id="about" className="section section--tight founder">
       <div className="container">
         <Reveal className="founder__card">
           <div className="founder__avatar" aria-hidden="true">
@@ -15,12 +15,12 @@ function Founder() {
           </div>
 
           <div className="founder__body">
-            <span className="t-eyebrow">{founder.eyebrow}</span>
+            <span className="t-eyebrow">{about.eyebrow}</span>
             <h2 className="t-h3 founder__name">
-              {founder.name}
-              <span className="founder__role">{founder.role}</span>
+              {about.name}
+              <span className="founder__role">{about.role}</span>
             </h2>
-            {founder.bio.map((line) => (
+            {about.bio.map((line) => (
               <p key={line} className="founder__line">
                 {line}
               </p>
@@ -28,7 +28,7 @@ function Founder() {
 
             <a
               className="link-arrow founder__link"
-              href={founder.github}
+              href={about.github}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -42,4 +42,4 @@ function Founder() {
   );
 }
 
-export default Founder;
+export default About;

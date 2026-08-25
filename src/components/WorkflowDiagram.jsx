@@ -1,11 +1,12 @@
-import { hero } from '../data/company';
+import { hero } from '../data/site';
 import { getIcon } from './icons';
 import { useInView } from '../hooks/useInView';
 import './WorkflowDiagram.css';
 
 /**
- * Hero's right-hand visual: a work item moving through the pipeline
- * unattended. Plays once when scrolled into view, then rests.
+ * Hero's right-hand visual: an input moving through the pipeline, with
+ * code re-judging what the model produced. Plays once when scrolled
+ * into view, then rests.
  * Under prefers-reduced-motion the global rule collapses the
  * animation duration, so it renders in its finished state.
  */
@@ -17,7 +18,7 @@ function WorkflowDiagram() {
       ref={ref}
       className={`wf${inView ? ' wf--in' : ''}`}
       role="img"
-      aria-label={`업무 흐름: ${hero.workflow.map((n) => n.label).join(' 다음 ')}까지 자동으로 이어집니다`}
+      aria-label={`판단 흐름: ${hero.workflow.map((n) => n.label).join(' 다음 ')}. ${hero.workflowCaption}`}
     >
       {/* Wrapper keeps the rail anchored to the nodes, not the card */}
       <div className="wf__flow" aria-hidden="true">
@@ -46,7 +47,7 @@ function WorkflowDiagram() {
       </div>
 
       <p className="wf__caption" aria-hidden="true">
-        한 번 설계하면, 사람이 붙지 않아도 이 흐름이 계속 돌아갑니다.
+        {hero.workflowCaption}
       </p>
     </div>
   );

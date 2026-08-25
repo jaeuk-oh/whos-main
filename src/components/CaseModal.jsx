@@ -125,6 +125,17 @@ function CaseModal({ item, onClose }) {
             ))}
           </ol>
 
+          {item.shots?.length > 0 && (
+            <ul className="cm__shots">
+              {item.shots.map((shot) => (
+                <li key={shot.src} className="cm__shot">
+                  <img src={shot.src} alt={shot.alt} loading="lazy" />
+                  <figcaption className="cm__shot-cap">{shot.alt}</figcaption>
+                </li>
+              ))}
+            </ul>
+          )}
+
           {item.stack.length > 0 && (
             <details className="cm__stack">
               <summary className="cm__stack-summary">사용 기술</summary>
@@ -138,19 +149,20 @@ function CaseModal({ item, onClose }) {
             </details>
           )}
 
-          {(isSafeUrl(item.githubUrl) || isSafeUrl(item.demoUrl)) && (
+          {(item.repos?.some((r) => isSafeUrl(r.url)) || isSafeUrl(item.demoUrl)) && (
             <div className="cm__links">
-              {isSafeUrl(item.githubUrl) && (
+              {item.repos?.filter((r) => isSafeUrl(r.url)).map((repo) => (
                 <a
+                  key={repo.url}
                   className="btn btn--ghost"
-                  href={item.githubUrl}
+                  href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <GithubIcon size={17} />
-                  GitHub
+                  {repo.label}
                 </a>
-              )}
+              ))}
               {isSafeUrl(item.demoUrl) && (
                 <a
                   className="btn btn--ghost"

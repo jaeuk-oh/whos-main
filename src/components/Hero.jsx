@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { hero } from '../data/company';
+import { hero } from '../data/site';
 import { scrollToSection } from '../lib/scroll';
 import WorkflowDiagram from './WorkflowDiagram';
 import './Hero.css';

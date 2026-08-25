@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { process } from '../data/company';
+import { process } from '../data/site';
 import { scrollToSection } from '../lib/scroll';
 import Reveal from './Reveal';
 import './Process.css';

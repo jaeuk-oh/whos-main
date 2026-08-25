@@ -256,3 +256,34 @@
     gap: 4px;
   }
 }
+
+/* 실행 화면 — shots가 있을 때만 렌더된다 */
+.cm__shots {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.cm__shot {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.cm__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cm__shot-cap {
+  padding: var(--sp-1) var(--sp-2);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-500);
+  border-top: 1px solid var(--line);
+}

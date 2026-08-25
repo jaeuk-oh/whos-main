@@ -1,5 +1,5 @@
 import { ArrowRight, Mail, MessageCircle, NotebookPen } from 'lucide-react';
-import { contact } from '../data/company';
+import { contact } from '../data/site';
 import Reveal from './Reveal';
 import './Contact.css';
 

@@ -1,4 +1,4 @@
-import { problem } from '../data/company';
+import { problem } from '../data/site';
 import Reveal from './Reveal';
 import './Problem.css';
 

@@ -1,19 +1,19 @@
-import { whyUs } from '../data/company';
+import { approach } from '../data/site';
 import { getIcon } from './icons';
 import Reveal from './Reveal';
-import './WhyUs.css';
+import './Approach.css';
 
-function WhyUs() {
+function Approach() {
   return (
-    <section id="why" className="section why">
+    <section id="approach" className="section why">
       <div className="container">
         <Reveal className="section__head">
-          <span className="t-eyebrow">{whyUs.eyebrow}</span>
-          <h2 className="t-h2">{whyUs.headline}</h2>
+          <span className="t-eyebrow">{approach.eyebrow}</span>
+          <h2 className="t-h2">{approach.headline}</h2>
         </Reveal>
 
         <Reveal className="why__grid" delay={100}>
-          {whyUs.cards.map((card, i) => {
+          {approach.cards.map((card, i) => {
             const Icon = getIcon(card.icon);
             return (
               <article
@@ -36,4 +36,4 @@ function WhyUs() {
   );
 }
 
-export default WhyUs;
+export default Approach;

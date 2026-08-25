@@ -5,22 +5,22 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>WhatOnSolve — 현장의 비효율을 찾고, 스스로 돌아가는 시스템을 만듭니다</title>
+    <title>오재욱 — AX Engineer</title>
     <meta
       name="description"
-      content="AI보다 문제를 먼저 정의합니다. 반복 업무부터 자동화까지, 소상공인부터 기업까지 실제로 사용되는 업무 시스템을 설계합니다."
+      content="AI가 사람의 실수를 물려받는 지점을 찾아 코드로 잠급니다. 판단 경계 설계와 층을 나눈 검증을 중심으로 한 AX 포트폴리오."
     />
     <link rel="canonical" href="https://www.whatonsolve.com/" />
 
     <!-- Open Graph -->
-    <meta property="og:site_name" content="WhatOnSolve" />
+    <meta property="og:site_name" content="오재욱 · AX Engineer" />
     <meta property="og:locale" content="ko_KR" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://www.whatonsolve.com/" />
-    <meta property="og:title" content="현장의 비효율을 찾고, 스스로 돌아가는 시스템을 만듭니다" />
+    <meta property="og:title" content="오재욱 — AX Engineer" />
     <meta
       property="og:description"
-      content="AI보다 문제를 먼저 정의합니다. 업무를 진단하고, 작게 검증하고, 실제로 쓰이는 시스템으로 만듭니다."
+      content="AI가 사람의 실수를 물려받는 지점을 찾아 코드로 잠급니다. 자동화할 것과 잠글 것을 먼저 가르는 방식으로 일합니다."
     />
     <meta property="og:image" content="https://www.whatonsolve.com/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -28,96 +28,33 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="현장의 비효율을 찾고, 스스로 돌아가는 시스템을 만듭니다" />
+    <meta name="twitter:title" content="오재욱 — AX Engineer" />
     <meta
       name="twitter:description"
-      content="AI보다 문제를 먼저 정의합니다. 업무를 진단하고, 작게 검증하고, 실제로 쓰이는 시스템으로 만듭니다."
+      content="AI가 사람의 실수를 물려받는 지점을 찾아 코드로 잠급니다. 자동화할 것과 잠글 것을 먼저 가르는 방식으로 일합니다."
     />
     <meta name="twitter:image" content="https://www.whatonsolve.com/og.png" />
 
-    <!--
-      CSP — fonts are self-hosted, so font-src 'self' is sufficient.
-      tally.so is allowed in script-src (their popup widget, loaded below)
-      and frame-src (the popup itself renders as an iframe).
-    -->
+    <!-- CSP — fonts and assets are self-hosted, so 'self' covers everything. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://tally.so; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src https://tally.so; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://tally.so;"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
     />
-    <script async src="https://tally.so/widgets/embed.js"></script>
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "WhatOnSolve",
+        "@type": "Person",
+        "name": "오재욱",
+        "jobTitle": "AX Engineer",
         "url": "https://www.whatonsolve.com/",
-        "logo": "https://www.whatonsolve.com/favicon.svg",
         "image": "https://www.whatonsolve.com/og.png",
-        "description": "업무 현장의 비효율을 진단하고, 문제를 정의한 뒤 검증을 거쳐 스스로 돌아가는 업무 시스템을 구축합니다.",
+        "description": "AI가 사람의 실수를 물려받는 지점을 찾아 코드로 잠급니다. 판단 경계 설계와 층을 나눈 검증을 중심으로 일합니다.",
         "email": "tony66@whatonsolve.com",
-        "areaServed": "KR",
+        "sameAs": ["https://github.com/jaeuk-oh"],
         "knowsLanguage": ["ko", "en"]
-      }
-    </script>
-
-    <!-- FAQ 문항이 바뀌면 src/data/company.js의 faq.items와 함께 갱신할 것 -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "AI가 꼭 필요한가요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "아니요. 진단해 보면 업무 순서만 바꿔도 해결되거나, 단순 자동화만으로 충분한 경우가 많습니다. AI가 필요 없다고 판단되면 그렇게 말씀드립니다."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "비용은 얼마인가요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "문제 범위에 따라 달라집니다. 첫 진단은 무료이며, 진단 후 어디까지 자동화할지 함께 정하고 그 범위에 맞춰 산정합니다."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "얼마나 걸리나요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "검증용 프로토타입은 보통 2~4주, 실제 업무에 올리는 구축은 범위에 따라 1~3개월입니다. 한 번에 전부 만들지 않고 단계별로 나눠 진행합니다."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "우리 회사도 가능한가요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "직원이 한두 명인 곳도 가능합니다. 오히려 규모가 작을수록 반복 업무가 한 사람에게 몰려 있어 효과가 빨리 드러납니다."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "지금 쓰는 프로그램은 그대로 둬야 하는데요.",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "기존 도구를 바꾸지 않는 것을 기본으로 합니다. 쓰시던 엑셀·메신저·그룹웨어 위에 자동화를 얹는 방식으로 설계합니다."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "만들어 놓고 저희가 못 다루면 어떡하죠?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "담당자가 직접 수정할 수 있는 범위를 정해 함께 인수인계합니다. 운영 단계에서 사용법과 조정 방법까지 전달하는 것이 기본 범위에 포함됩니다."
-            }
-          }
-        ]
       }
     </script>
   </head>

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { nav } from '../data/company';
+import { nav } from '../data/site';
 import { scrollToSection } from '../lib/scroll';
 import './MobileCta.css';
 
 /**
- * 기획서 17번: 모바일에서는 상담 버튼이 항상 한 번의 탭 거리에 있어야 한다.
+ * 모바일에서는 연락 버튼이 항상 한 번의 탭 거리에 있어야 한다.
  * Hero를 벗어나면 나타나고, Contact에 도달하면 사라진다.
  */
 function MobileCta() {

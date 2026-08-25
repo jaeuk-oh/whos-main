@@ -2,20 +2,18 @@ import { useEffect } from 'react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Problem from './components/Problem';
-import WhyUs from './components/WhyUs';
+import Approach from './components/Approach';
 import Process from './components/Process';
-import Services from './components/Services';
 import CaseStudies from './components/CaseStudies';
-import Founder from './components/Founder';
-import FAQ from './components/FAQ';
+import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import MobileCta from './components/MobileCta';
 import './App.css';
 
 /**
- * 사용자 여정 (기획서 4번):
- * 관심 → 공감 → 신뢰 → 우리 방식 이해 → 실제 사례 → 문의
+ * 채용 담당자의 읽는 순서:
+ * 이 사람이 뭘 하는 사람인가 → 어떤 관점인가 → 어떻게 일하는가 → 실제로 뭘 만들었나 → 누구인가 → 연락
  */
 function App() {
   // Deep links like /#cases arrive before React has mounted the sections,
@@ -39,12 +37,10 @@ function App() {
       <main id="main" className="app">
         <Hero />
         <Problem />
-        <WhyUs />
+        <Approach />
         <Process />
-        <Services />
         <CaseStudies />
-        <Founder />
-        <FAQ />
+        <About />
         <Contact />
       </main>
 

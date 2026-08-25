@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { cases } from '../data/company';
-import { featuredCases, otherCases } from '../data/caseStudies';
+import { cases } from '../data/site';
+import { featuredCases, otherCases } from '../data/projects';
 import { scrollToSection } from '../lib/scroll';
 import Reveal from './Reveal';
 import CaseModal from './CaseModal';
