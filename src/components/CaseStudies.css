@@ -18,6 +18,8 @@
   width: 100%;
   overflow: hidden;
   text-align: left;
+  text-decoration: none;
+  color: inherit;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -103,6 +105,8 @@
   width: 100%;
   padding: var(--sp-3) var(--sp-1);
   text-align: left;
+  text-decoration: none;
+  color: inherit;
   border-bottom: 1px solid var(--line);
   transition: background var(--dur) var(--ease), padding-inline var(--dur) var(--ease);
 }

@@ -5,12 +5,12 @@ import { scrollToSection } from '../lib/scroll';
 import './Nav.css';
 
 // Every section on the page, in document order — not just the ones with
-// their own nav link. Sections without a link (Hero, Contact) inherit
-// the nearest preceding linked section, so the nav
+// their own nav link. Sections without a link (Hero, Process, Journey,
+// Contact) inherit the nearest preceding linked section, so the nav
 // always reflects "the last checkpoint you scrolled past" instead of
 // going blank or stale between stops.
 const ALL_SECTION_IDS = [
-  'hero', 'problem', 'approach', 'process', 'cases', 'about', 'contact',
+  'hero', 'problem', 'approach', 'process', 'cases', 'journey', 'experience', 'contact',
 ];
 const NAV_LINK_IDS = new Set(nav.links.map((l) => l.id));
 const SECTION_TO_NAV_LINK = (() => {

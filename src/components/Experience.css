@@ -1,0 +1,64 @@
+.experience__list {
+  max-width: 720px;
+  margin: var(--sp-4) 0 var(--sp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.experience__item {
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.experience__item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.experience__org-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1);
+}
+
+.experience__org {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.experience__role {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-500);
+}
+
+.experience__note {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-500);
+  max-width: 62ch;
+}
+
+.experience__card {
+  max-width: 720px;
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-alt);
+}
+
+.experience__bio-line {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-500);
+}
+
+.experience__bio-line + .experience__bio-line {
+  margin-top: var(--sp-1);
+}
+
+.experience__link {
+  margin-top: var(--sp-3);
+}

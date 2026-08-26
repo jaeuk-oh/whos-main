@@ -21,32 +21,6 @@
   max-width: 46ch;
 }
 
-.contact__points {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  margin-top: var(--sp-4);
-}
-
-.contact__points li {
-  position: relative;
-  padding-left: 22px;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--on-dark-muted);
-}
-
-.contact__points li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  width: 6px;
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-}
-
 .contact__email {
   display: inline-flex;
   align-items: center;
@@ -93,14 +67,6 @@
 .contact__panel-btn--outline:hover {
   border-color: var(--on-dark-muted);
   transform: translateY(-2px);
-}
-
-.contact__panel-note {
-  margin-top: var(--sp-1);
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--on-dark-subtle);
-  text-align: center;
 }
 
 @media (max-width: 900px) {

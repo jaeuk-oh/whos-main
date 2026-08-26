@@ -1,0 +1,236 @@
+.pd {
+  padding: clamp(96px, 12vh, 140px) 0 var(--sp-6);
+}
+
+.pd__container {
+  max-width: 780px;
+}
+
+.pd__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--sp-4);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-500);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.pd__back:hover {
+  color: var(--accent);
+}
+
+.pd__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-2);
+}
+
+.pd__domain {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.pd__kind {
+  font-size: 12px;
+  color: var(--ink-400);
+}
+
+.pd__title {
+  letter-spacing: -0.02em;
+}
+
+.pd__summary {
+  margin-top: var(--sp-2);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-500);
+  max-width: 60ch;
+}
+
+.pd__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.pd__metric {
+  flex: 1 1 180px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+
+.pd__metric-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-400);
+}
+
+.pd__metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 18px;
+  color: var(--ink-400);
+}
+
+.pd__metric-value strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.pd__metric-before {
+  text-decoration: line-through;
+}
+
+/* --- Cover --- */
+.pd__cover {
+  margin-top: var(--sp-5);
+}
+
+.pd__cover img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.pd__cover figcaption {
+  margin-top: var(--sp-1);
+  font-size: 13px;
+  color: var(--ink-400);
+}
+
+/* --- Narrative: 문제 → 원인 → 정의 → 검증 → 구축 → 무엇이 달라졌나 --- */
+.pd__narrative {
+  margin-top: var(--sp-5);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.pd__step {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding-block: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.pd__step-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-400);
+  padding-top: 3px;
+}
+
+.pd__step:last-child .pd__step-label {
+  color: var(--accent);
+}
+
+.pd__step-text {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink-700);
+}
+
+/* --- Execution screenshots --- */
+.pd__shots {
+  margin-top: var(--sp-5);
+}
+
+.pd__shots-h,
+.pd__stack-h {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-400);
+  margin-bottom: var(--sp-2);
+}
+
+.pd__shots-list {
+  display: grid;
+  gap: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.pd__shot {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.pd__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pd__shot figcaption {
+  padding: var(--sp-1) var(--sp-2);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-500);
+  border-top: 1px solid var(--line);
+}
+
+/* --- Stack --- */
+.pd__stack {
+  margin-top: var(--sp-5);
+}
+
+.pd__stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.pd__stack-item {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-500);
+}
+
+.pd__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .pd__step {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

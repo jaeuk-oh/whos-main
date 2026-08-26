@@ -1,15 +1,12 @@
-import { useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { cases } from '../data/site';
 import { featuredCases, otherCases } from '../data/projects';
 import { scrollToSection } from '../lib/scroll';
 import Reveal from './Reveal';
-import CaseModal from './CaseModal';
 import './CaseStudies.css';
 
 function CaseStudies() {
-  const [openCase, setOpenCase] = useState(null);
-
   return (
     <section id="cases" className="section cases">
       <div className="container">
@@ -26,11 +23,7 @@ function CaseStudies() {
               className="cases__card reveal-item"
               style={{ '--i': i }}
             >
-              <button
-                className="cases__card-btn"
-                onClick={() => setOpenCase(item)}
-                aria-haspopup="dialog"
-              >
+              <Link to={`/work/${item.id}`} className="cases__card-btn">
                 {/* Hero. Projects without a capture fall back to the metric alone,
                     so a missing screenshot reads as a choice, not a hole. */}
                 <span className={`cases__cover${item.cover ? '' : ' cases__cover--bare'}`}>
@@ -60,7 +53,7 @@ function CaseStudies() {
                     <ArrowRight size={16} strokeWidth={2} />
                   </span>
                 </span>
-              </button>
+              </Link>
             </article>
           ))}
         </Reveal>
@@ -70,14 +63,14 @@ function CaseStudies() {
           <ul className="cases__other-list">
             {otherCases.map((item) => (
               <li key={item.id}>
-                <button className="cases__row" onClick={() => setOpenCase(item)} aria-haspopup="dialog">
+                <Link to={`/work/${item.id}`} className="cases__row">
                   <span className="cases__row-main">
                     <span className="cases__row-title">{item.title}</span>
                     <span className="cases__row-summary">{item.summary}</span>
                   </span>
                   <span className="cases__row-domain">{item.domain}</span>
                   <ArrowUpRight className="cases__row-icon" size={18} strokeWidth={2} />
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
@@ -90,8 +83,6 @@ function CaseStudies() {
           </button>
         </Reveal>
       </div>
-
-      {openCase && <CaseModal item={openCase} onClose={() => setOpenCase(null)} />}
     </section>
   );
 }
