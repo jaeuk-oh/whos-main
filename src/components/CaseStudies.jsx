@@ -31,17 +31,34 @@ function CaseStudies() {
                 onClick={() => setOpenCase(item)}
                 aria-haspopup="dialog"
               >
-                <span className="cases__meta">
-                  <span className="cases__domain">{item.domain}</span>
-                  <span className="cases__kind">{item.kind}</span>
+                {/* Hero. Projects without a capture fall back to the metric alone,
+                    so a missing screenshot reads as a choice, not a hole. */}
+                <span className={`cases__cover${item.cover ? '' : ' cases__cover--bare'}`}>
+                  {item.cover ? (
+                    <img src={item.cover.src} alt={item.cover.alt} loading="lazy" />
+                  ) : (
+                    <span className="cases__cover-num">{item.headline.value}</span>
+                  )}
                 </span>
 
-                <h3 className="t-h3 cases__title">{item.title}</h3>
-                <p className="cases__summary">{item.summary}</p>
+                <span className="cases__body">
+                  <span className="cases__meta">
+                    <span className="cases__domain">{item.domain}</span>
+                    <span className="cases__kind">{item.kind}</span>
+                  </span>
 
-                <span className="cases__more">
-                  전 과정 보기
-                  <ArrowRight size={16} strokeWidth={2} />
+                  <h3 className="t-h3 cases__title">{item.title}</h3>
+                  <p className="cases__summary">{item.summary}</p>
+
+                  <span className="cases__headline">
+                    <span className="cases__headline-num t-num">{item.headline.value}</span>
+                    <span className="cases__headline-label">{item.headline.label}</span>
+                  </span>
+
+                  <span className="cases__more">
+                    전 과정 보기
+                    <ArrowRight size={16} strokeWidth={2} />
+                  </span>
                 </span>
               </button>
             </article>

@@ -31,7 +31,9 @@
  * @property {string[]} stack
  * @property {{label: string, url: string}[]} repos
  * @property {string}   demoUrl
- * @property {{src: string, alt: string}[]} shots  실행 화면. 없으면 UI가 렌더하지 않는다
+ * @property {{src: string, alt: string}|null} cover  카드 표면 히어로. null이면 텍스트 카드로 렌더
+ * @property {{value: string, label: string}} headline  카드 표면에 노출할 실측값 하나
+ * @property {{src: string, alt: string}[]} shots  모달 안의 실행 화면. 없으면 렌더하지 않는다
  */
 
 /** @type {Project[]} */
@@ -62,6 +64,10 @@ export const projects = [
     stack: ['OpenAI gpt-4o function calling', 'ChromaDB RAG', 'FastAPI', 'Next.js', 'pytest'],
     repos: [{ label: 'GitHub', url: 'https://github.com/jaeuk-oh/healthcare_counseling' }],
     demoUrl: '',
+    /** 카드 표면 히어로. 없으면 카드가 텍스트만으로 렌더된다 */
+    cover: { src: '/shots/healthcare-02.jpg', alt: '시민 발화에서 해당 가능한 지원 정책을 자동 선별하고, 체크리스트로 조건을 하나씩 확인하는 상담 화면' },
+    /** 카드 표면에 딱 하나 노출할 실측값 */
+    headline: { value: '19/19', label: '가드레일 결정적 테스트 통과' },
     shots: [
       { src: '/shots/healthcare-01.jpg', alt: '상담 시작 화면 — 체크리스트가 전부 미확인 상태로 떠 있다' },
       { src: '/shots/healthcare-02.jpg', alt: '시민 발화에서 해당 가능한 지원 정책을 자동 선별한 화면' },
@@ -90,6 +96,8 @@ export const projects = [
       '예선에서는 5,300여 명 참가자 중 상위 약 10%로 선정됐습니다(주최측 통보 기준). 방법론 자체로 새 과제를 처음부터 수행한 적은 아직 없고, 게이트는 프롬프트 수준의 규율이지 코드로 강제되지는 않습니다.',
     metrics: [{ label: 'AI 과제 공모 예선', after: '5,300여 명 중 상위 약 10%' }],
     stack: ['Python', 'AST 정적 분석', 'codex CLI (교차 모델 판정)', 'Claude Code 서브에이전트'],
+    cover: { src: '/shots/alf-01.jpg', alt: '린터 실행 화면 — 위반 4건을 규칙 번호·라인·공식 문서 인용·수정안과 함께 출력한다' },
+    headline: { value: '상위 10%', label: '5,300여 명 참가 예선 선정' },
     repos: [
       { label: '린터', url: 'https://github.com/jaeuk-oh/alf-code-node-validator' },
       { label: '방법론', url: 'https://github.com/jaeuk-oh/ai-transformation-forge' },
@@ -119,6 +127,8 @@ export const projects = [
       '스캐폴딩부터 PWA·법적 요건·사용량 쿼터·CI·배포까지 완주했습니다. 보안 규칙 회귀 테스트 29케이스가 CI에서 통과합니다. 다만 영수증 인식은 단건 성공만 확인했고 실제 한국 영수증에서의 정확도는 측정하지 않았으며, 아직 정식 오픈 전입니다.',
     metrics: [{ label: '보안 규칙 회귀 테스트', after: '29케이스 CI 통과' }],
     stack: ['NVIDIA NIM', 'Firebase (Firestore 보안 규칙)', 'PWA', 'GitHub Actions CI'],
+    cover: { src: '/shots/eat-01.jpg', alt: '냉털메이트 로그인 화면 — 구글 계정으로 시작한다' },
+    headline: { value: '29케이스', label: '보안 규칙 회귀 테스트 CI 통과' },
     repos: [{ label: 'GitHub', url: 'https://github.com/jaeuk-oh/WHAT-SHOULD-I-EAT' }],
     demoUrl: '',
     shots: [],
@@ -145,6 +155,8 @@ export const projects = [
       '한 번의 실행에서 자기 파이프라인이 만든 주장 10건 중 9건이 근거 부족으로 분류됐고, 그 9건에 대해 27개의 예상 질문이 생성됐습니다. 실제 사용자는 없고, 배포 URL이 공개된 적도 없습니다.',
     metrics: [{ label: '회귀 테스트', after: '37건' }],
     stack: ['LLM 기반 주장 추출·근거 대조', 'FastAPI', 'PostgreSQL', 'Toss Payments'],
+    cover: null,
+    headline: { value: '9/10', label: '자체 검증기가 근거 부족으로 분류한 주장' },
     repos: [{ label: 'GitHub', url: 'https://github.com/jaeuk-oh/CareerWebtoon' }],
     demoUrl: '',
     shots: [],
@@ -171,6 +183,8 @@ export const projects = [
       '설정 오류·인증 오류·중복 발송을 각각 다르게 처리하는 실패 매트릭스를 코드로 고정했습니다. 다만 실제로 메일이 발송된 기록이 저장소에 없습니다 — 남은 로그 두 건은 모두 설정 오류이고, 클라우드 배포도 스크립트만 있고 실행 흔적이 없습니다.',
     metrics: [],
     stack: ['Python', 'LLM 1회 호출 설계', 'Turso', 'AWS Lambda', 'pytest'],
+    cover: { src: '/shots/scrap-01.jpg', alt: '파이프라인이 생성한 스크랩 결과 — 요약·수치·인사이트·현직자 질문까지 양식이 채워져 있다(샘플 데이터)' },
+    headline: { value: '1회', label: '파이프라인 전체의 LLM 호출 횟수' },
     repos: [{ label: 'GitHub', url: 'https://github.com/jaeuk-oh/Economic_News_Scrap' }],
     demoUrl: '',
     shots: [],

@@ -1,8 +1,10 @@
-/* --- Featured cards --- */
+/* --- Featured cards ---
+   Two columns, not three: the hero capture needs width to be legible,
+   and a recruiter scanning the page should read one card per glance. */
 .cases__featured {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
 }
 
 .cases__card {
@@ -12,9 +14,9 @@
 .cases__card-btn {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   width: 100%;
-  padding: var(--sp-4);
+  overflow: hidden;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -159,5 +161,83 @@
 @media (max-width: 640px) {
   .cases__row-domain {
     display: none;
+  }
+}
+
+
+/* --- Card hero --- */
+.cases__cover {
+  display: block;
+  padding: var(--sp-2) var(--sp-2) 0;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--line);
+}
+
+.cases__cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  border-bottom: 0;
+}
+
+/* No capture for this project — the measured number carries the card instead. */
+.cases__cover--bare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+}
+
+.cases__cover-num {
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink-300);
+  font-variant-numeric: tabular-nums;
+}
+
+.cases__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+}
+
+.cases__body .cases__summary {
+  flex: 1;
+}
+
+/* --- One measured number on the card face --- */
+.cases__headline {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--line);
+}
+
+.cases__headline-num {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.cases__headline-label {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-500);
+}
+
+@media (max-width: 860px) {
+  .cases__featured {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
