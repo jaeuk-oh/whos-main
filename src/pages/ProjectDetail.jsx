@@ -9,10 +9,10 @@ import './ProjectDetail.css';
 const NARRATIVE = [
   { key: 'problem', label: '문제' },
   { key: 'cause', label: '원인' },
-  { key: 'definition', label: '문제 정의' },
+  { key: 'definition', label: '접근' },
   { key: 'validation', label: '검증' },
-  { key: 'build', label: '구축' },
-  { key: 'outcome', label: '무엇이 달라졌나' },
+  { key: 'build', label: '만든 것' },
+  { key: 'outcome', label: '결과와 한계' },
 ];
 
 function isSafeUrl(url) {
