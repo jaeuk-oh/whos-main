@@ -19,6 +19,7 @@ const CHROME_CANDIDATES = [
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
   '/usr/bin/google-chrome',
   '/usr/bin/chromium',
+  '/opt/pw-browsers/chromium',
 ];
 
 const chrome = CHROME_CANDIDATES.find((p) => existsSync(p));
@@ -79,20 +80,19 @@ const html = `<!doctype html>
         <circle cx="24" cy="10" r="2.6" fill="#2563eb"/>
       </svg>
     </div>
-    <div class="brand">WhatOnSolve</div>
+    <div class="brand">오재욱 · AX Engineer</div>
   </div>
 
   <div class="mid">
-    <h1>현장의 비효율을 찾고,<br><span class="dim">스스로 돌아가는 시스템을 만듭니다.</span></h1>
-    <p>AI보다 문제를 먼저 정의합니다.</p>
+    <h1>현장의 불편을 찾아,<br><span class="dim">AI와 코드로 직접 고칩니다.</span></h1>
+    <p>AI는 규칙으로 안 되는 부분에만 씁니다.</p>
   </div>
 
   <div class="bar">
     <span>발견</span><i></i>
-    <span>정의</span><i></i>
-    <span>검증</span><i></i>
-    <span>구축</span><i></i>
-    <span class="last">운영</span>
+    <span>원인 파악</span><i></i>
+    <span>만들기</span><i></i>
+    <span class="last">확인과 수정</span>
   </div>
 </body>
 </html>`;
@@ -107,6 +107,8 @@ try {
     chrome,
     [
       '--headless',
+      // Chrome refuses to start sandboxed as root (CI / cloud containers)
+      ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
       '--disable-gpu',
       '--hide-scrollbars',
       '--force-device-scale-factor=1',
