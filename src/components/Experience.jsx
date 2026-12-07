@@ -13,7 +13,7 @@ function Experience() {
         </Reveal>
 
         <Reveal as="ol" className="experience__list" delay={100}>
-          {experience.items.map((item) => (
+          {experience.items.filter((item) => !item.hidden).map((item) => (
             <li key={item.id} className="experience__item">
               <div className="experience__org-row">
                 <span className="experience__org">{item.org}</span>
