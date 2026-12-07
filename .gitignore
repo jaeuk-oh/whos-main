@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .gstack/
+
+# 지원서 초안 (로컬 전용)
+.omc/application/
