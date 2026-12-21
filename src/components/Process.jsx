@@ -33,7 +33,10 @@ function Process() {
                     {step.title}
                     <span className="process__lead">{step.lead}</span>
                   </h3>
-                  <p className="t-body process__detail">{step.detail}</p>
+                  <p className="t-body process__detail">
+                    <span className="process__eg">예</span>
+                    {step.example}
+                  </p>
                 </div>
               </Reveal>
             ))}

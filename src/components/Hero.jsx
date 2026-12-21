@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { hero } from '../data/site';
 import { scrollToSection } from '../lib/scroll';
 import WorkflowDiagram from './WorkflowDiagram';
+import KeyPoints from './KeyPoints';
 import './Hero.css';
 
 function Hero() {
@@ -19,7 +20,7 @@ function Hero() {
             ))}
           </h1>
 
-          <p className="t-lead hero__sub">{hero.sub}</p>
+          <KeyPoints items={hero.points} className="hero__sub" />
 
           <div className="hero__ctas">
             <button

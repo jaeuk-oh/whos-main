@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { GithubIcon } from '../components/BrandIcons';
 import { projects } from '../data/projects';
+import KeyPoints from '../components/KeyPoints';
 import './ProjectDetail.css';
 
 /** 상세 페이지의 서사 구조. 카드 모달에서 쓰던 순서를 그대로 옮겼다. */
@@ -66,6 +67,13 @@ function ProjectDetail() {
           )}
         </header>
 
+        {item.brief?.length > 0 && (
+          <section className="pd__brief" aria-label="한눈에 보기">
+            <h2 className="pd__brief-h">한눈에</h2>
+            <KeyPoints items={item.brief} />
+          </section>
+        )}
+
         {item.cover && (
           <figure className="pd__cover">
             <img src={item.cover.src} alt={item.cover.alt} />
@@ -77,7 +85,11 @@ function ProjectDetail() {
           {NARRATIVE.map(({ key, label }) => (
             <li key={key} className="pd__step">
               <span className="pd__step-label">{label}</span>
-              <p className="pd__step-text">{item[key]}</p>
+              <ul className="bullets pd__step-text">
+                {item[key].map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>

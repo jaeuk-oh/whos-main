@@ -1,5 +1,6 @@
 import { problem } from '../data/site';
 import Reveal from './Reveal';
+import KeyPoints from './KeyPoints';
 import './Problem.css';
 
 function Problem() {
@@ -15,7 +16,7 @@ function Problem() {
               </span>
             ))}
           </h2>
-          <p className="t-lead problem__body">{problem.body}</p>
+          <KeyPoints items={problem.points} tone="dark" className="problem__body" />
         </Reveal>
       </div>
     </section>

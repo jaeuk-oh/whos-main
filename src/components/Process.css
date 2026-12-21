@@ -124,3 +124,15 @@
     top: 38px;
   }
 }
+
+.process__eg {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  vertical-align: 1px;
+}

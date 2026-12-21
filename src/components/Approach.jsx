@@ -1,6 +1,7 @@
 import { approach } from '../data/site';
 import { getIcon } from './icons';
 import Reveal from './Reveal';
+import './KeyPoints.css';
 import './Approach.css';
 
 function Approach() {
@@ -26,7 +27,11 @@ function Approach() {
                 </span>
                 <p className="why__tag">{card.title}</p>
                 <h3 className="t-h3 why__lead">{card.lead}</h3>
-                <p className="t-body why__detail">{card.detail}</p>
+                <ul className="bullets why__detail">
+                  {card.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
               </article>
             );
           })}

@@ -62,3 +62,10 @@
 .experience__link {
   margin-top: var(--sp-3);
 }
+
+.experience__bio-title {
+  margin-bottom: var(--sp-2);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-900);
+}

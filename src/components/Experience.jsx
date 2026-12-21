@@ -1,6 +1,7 @@
 import { GithubIcon } from './BrandIcons';
 import { experience } from '../data/site';
 import Reveal from './Reveal';
+import './KeyPoints.css';
 import './Experience.css';
 
 function Experience() {
@@ -25,11 +26,12 @@ function Experience() {
         </Reveal>
 
         <Reveal className="experience__card">
-          {experience.bio.map((line) => (
-            <p key={line} className="experience__bio-line">
-              {line}
-            </p>
-          ))}
+          <p className="experience__bio-title">{experience.bioTitle}</p>
+          <ul className="bullets experience__bio">
+            {experience.bio.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
           <a
             className="link-arrow experience__link"
             href={experience.github}

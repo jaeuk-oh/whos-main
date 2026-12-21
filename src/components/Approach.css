@@ -42,3 +42,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.why__detail {
+  margin-top: var(--sp-2);
+}
